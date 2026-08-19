@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: theme("fontFamily.body");
+  background-color: #F7F8FA;
+  color: #1A2530;
+}
+
+.font-display {
+  font-family: theme("fontFamily.display");
+}
+
+/* The signature element: a 4px status ribbon on the leading edge of any
+   card that carries a safety classification. Direction-aware for RTL/LTR. */
+.status-ribbon {
+  border-inline-start-width: 4px;
+  border-inline-start-style: solid;
+}
+.status-ribbon--allowed { border-color: theme("colors.allowed.400"); }
+.status-ribbon--caution { border-color: theme("colors.caution.400"); }
+.status-ribbon--emergency { border-color: theme("colors.emergency.400"); }
+.status-ribbon--refused { border-color: theme("colors.refused.400"); }

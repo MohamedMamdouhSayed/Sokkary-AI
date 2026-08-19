@@ -1,0 +1,19 @@
+# Cloudflare Pages Configuration
+# This file is optional for Cloudflare Pages but can be used for advanced configuration
+
+name = "sokkary-frontend"
+compatibility_date = "2024-01-01"
+
+[env.production]
+vars = { "NODE_ENV" = "production" }
+
+# Build configuration
+[build]
+command = "npm run build"
+cwd = "."
+watch_dir = "src"
+
+# Directory to deploy
+[build.upload]
+format = "modules"
+main = "./_worker.js"

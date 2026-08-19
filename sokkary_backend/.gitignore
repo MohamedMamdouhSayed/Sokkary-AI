@@ -1,0 +1,82 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv/
+hack_env/
+
+# Environment Variables
+.env
+.env.local
+.env.production
+.env.example
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+backend.log
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Node
+node_modules/
+
+# Docker
+Dockerfile
+.dockerignore
+
+# Deployment
+Procfile
+runtime.txt
+
+# Audit and test files
+audit_*.py
+check_*.py
+test_*.py
+create_test_user.py
+fix_*.py
+evaluation_*.py
+optimize_*.py
