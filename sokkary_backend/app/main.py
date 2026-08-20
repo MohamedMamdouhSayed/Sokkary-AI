@@ -43,16 +43,12 @@ Base.metadata.create_all(bind=engine)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """
-    Initialize the RAG provider singleton on startup.
-    This ensures SentenceTransformer and ChromaDB are loaded only once.
+    FastAPI lifespan manager.
+    RAG provider is lazy-loaded on first request to ensure fast startup.
+    This prevents Railway deployment timeouts and reduces initial memory usage.
     """
-    logger.info("Initializing RAG provider on startup...")
-    try:
-        get_rag_provider_singleton()
-        logger.info("RAG provider initialized successfully.")
-    except Exception as e:
-        logger.error(f"Failed to initialize RAG provider: {e}")
-        raise
+    logger.info("FastAPI application starting...")
+    logger.info("RAG provider will be lazy-loaded on first AI request")
     yield
     # Cleanup if needed
     logger.info("Shutting down...")
@@ -174,25 +170,15 @@ def health():
 
 @app.get("/readiness")
 def readiness():
-    """Readiness endpoint to check if the service is ready to handle requests."""
+    """
+    Readiness endpoint to check if the service is ready to handle requests.
+    RAG provider is lazy-loaded, so this only checks database connectivity.
+    """
     try:
         # Check database connection
         from sqlalchemy import text
         with engine.connect() as conn:
             conn.execute(text("SELECT 1"))
-        
-        # Check RAG provider
-        rag_provider = get_rag_provider_singleton()
-        if rag_provider is None:
-            return {
-                "status": "not_ready",
-                "service": settings.app_name,
-                "version": "0.1.0",
-                "checks": {
-                    "database": "ok",
-                    "rag_provider": "failed"
-                }
-            }
         
         return {
             "status": "ready",
@@ -200,7 +186,7 @@ def readiness():
             "version": "0.1.0",
             "checks": {
                 "database": "ok",
-                "rag_provider": "ok"
+                "rag_provider": "lazy_loaded"
             }
         }
     except Exception as e:
@@ -209,5 +195,9 @@ def readiness():
             "status": "not_ready",
             "service": settings.app_name,
             "version": "0.1.0",
+            "checks": {
+                "database": "failed",
+                "rag_provider": "not_initialized"
+            },
             "error": str(e)
         }

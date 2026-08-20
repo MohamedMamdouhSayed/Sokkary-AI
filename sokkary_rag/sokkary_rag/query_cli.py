@@ -16,6 +16,10 @@ PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
+# Set default ChromaDB path if not already set
+if not os.getenv("SOKKARY_CHROMA_PATH"):
+    os.environ["SOKKARY_CHROMA_PATH"] = os.path.join(PROJECT_ROOT, "data", "chroma")
+
 from sokkary_rag.vectorstore import InMemoryVectorStore
 from sokkary_rag.retriever import Retriever
 from sokkary_rag.pipeline import SokkaryRAG

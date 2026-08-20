@@ -35,7 +35,6 @@ class SimpleChatRequest(BaseModel):
 @router.post("/simple")
 def simple_chat(
     payload: SimpleChatRequest,
-    current_user: models.User = Depends(get_current_user),
 ):
     """
     Simple chat endpoint for integration testing.
@@ -44,7 +43,6 @@ def simple_chat(
     start_time = time.time()
     logger.info(f"=== API REQUEST START ===")
     logger.info(f"Endpoint: /chat/simple")
-    logger.info(f"User: {current_user.email} ({current_user.role.value})")
     logger.info(f"Question: '{payload.question}'")
     logger.info(f"Diabetes Type: {payload.diabetes_type}")
     logger.info(f"Age Group: {payload.age_group}")

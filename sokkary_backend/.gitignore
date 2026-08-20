@@ -31,7 +31,6 @@ hack_env/
 .env
 .env.local
 .env.production
-.env.example
 
 # Database
 *.db
@@ -65,12 +64,7 @@ htmlcov/
 node_modules/
 
 # Docker
-Dockerfile
 .dockerignore
-
-# Deployment
-Procfile
-runtime.txt
 
 # Audit and test files
 audit_*.py
